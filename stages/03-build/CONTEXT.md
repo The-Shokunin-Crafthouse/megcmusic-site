@@ -30,7 +30,9 @@ Implement the design without drift. The build should be a faithful materializati
 |--------|-----------------|-----------------|-----|
 | Studio core | global via `~/.claude/CLAUDE.md` | identity, principles, gates, stack defaults | Loaded globally — do not re-load here |
 | Project identity | `../../WORKSPACE.md` | all | Binding project rules + `Current sprint:` pointer |
-| Canonical workflow | `../../../studio-memory/WORKFLOW.md` | §"03 — Build" | Gate-3 criteria |
+| Canonical workflow | `../../../studio-memory/WORKFLOW.md` | §"03 — Build" and "Handing off" | Gate-3 criteria; the sprint order and when the next step starts (ADR-170) |
+| Sprint steps | `../../../studio-memory/playbooks/new-project-setup.md` | Steps 9 and 10 | What the build and the Evaluator each do |
+| CI and deploys | `../../../studio-memory/templates/mac-ci/README.md` | all | Private repos gate and deploy on the CI Mac, never Actions triggers (ADR-115, ADR-148) |
 | Design spec | `../02-design/output/` | all | The resolved spec to materialize faithfully |
 | Tokens | `../../_config/design-system/token-map.md` | all | Source of truth for values (or shared DS per `decisions/`) |
 | UI rules | `../../_config/design-system/ui-rules.md` | all | Component + layout rules |
@@ -75,10 +77,12 @@ Closes when:
 
 - [ ] All interaction states implemented (default, hover, focus, active, disabled)
 - [ ] Core Web Vitals met on representative network: LCP < 2.5s, CLS < 0.1, INP < 200ms
+- [ ] Image delivery: every image sets width/height; the LCP image (found per #65) is `fetchpriority="high"` and never lazy-loaded; below-fold images lazy-load; format and size from Cloudinary `f_auto,q_auto` with responsive widths (ADR-157, #343)
 - [ ] Keyboard navigable end-to-end on every shipped flow
 - [ ] Screen reader verified on launch-critical flows
 - [ ] Contrast passing (AA body, AAA legal/disclosure)
 - [ ] Reduced-motion variant implemented and working
+- [ ] AI replies a person waits on stream word by word, meet the first-word budget in the motion spec, and have a designed waiting state; median and slowest-5% first-word times recorded in `./output/perf-baseline.md` (ADR-123)
 - [ ] Chrome, Firefox, Safari (desktop + iOS) verified
 - [ ] No raw hex, no magic numbers, no lorem in the build
 - [ ] Staging URL shared with studio for Gate-4 review
