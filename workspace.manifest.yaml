@@ -36,6 +36,7 @@ identity:
   workspace: WORKSPACE.md
   workflow: WORKFLOW.md
   decisions: decisions/decisions.md
+  review_rules: REVIEW.md   # read by /code-review from origin's default branch only
 
 adapters:
   claude: CLAUDE.md            # repo-root adapter (1.1.0) — adapters/claude/ is a pointer
