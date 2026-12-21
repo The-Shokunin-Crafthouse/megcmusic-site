@@ -32,6 +32,7 @@ Establish direction, scope, constraints, and reference sensibility before any pi
 | Source material | `./references/` | all | Client conversations, pre-existing brand/voice/tech material |
 | Precedent audit | `./references/` | as gathered | Competitor + precedent analysis |
 | Decisions | `../../decisions/decisions.md` | relevant | Prior calls; do not reopen without reason |
+| Gate 1 pass | `../../../studio-memory/playbooks/gate1-pass.md` | all | Run before the Gate 1 conversation: questionnaire, three strategies, three boards (#402) |
 
 ## Process
 
@@ -39,6 +40,8 @@ Establish direction, scope, constraints, and reference sensibility before any pi
 2. Work only within stage-01 scope until Gate 1 closes — writing is the work; resist visuals.
 3. Capture client language verbatim where phrasing encodes the ask.
 4. Brief / scope / success-criteria / references / risks → `./output/`; raw material → `./references/`.
+5. Before the Gate 1 conversation, run the Gate 1 pass in `../../../studio-memory/playbooks/gate1-pass.md`, or record why it does not apply. Follow the playbook; this file does not restate it.
+6. When the pass applies, write `brief.md`, `scope.md`, `success-criteria.md`, `references.md` and `risks.md` after Levi says the replies are complete, and before `strategies.md`. Each question's `feeds:` line names the output its answers inform. When the pass does not apply, write them from the client conversation as before.
 
 ## Outputs (`./output/`)
 
@@ -47,6 +50,10 @@ Establish direction, scope, constraints, and reference sensibility before any pi
 - `success-criteria.md` — felt + measurable
 - `references.md` — curated reference board with notes on what each reference teaches
 - `risks.md` — risk register (constraint, likelihood, mitigation, owner)
+- `strategies.md` — three strategy options quoting the stakeholders' answers, and Levi's favored option (Gate 1 pass)
+- `boards.md` — three art-direction boards for the favored option, citing reference-archive ids (Gate 1 pass)
+
+Gate 1 pass inputs saved in `./references/`: `questionnaire.md` (from this template), `questionnaire-answers/<stakeholder-slug>.md` (one per stakeholder, reply text word for word), `archive-pull-YYYY-MM-DD.json` (the saved archive search).
 
 ## Working notes
 
@@ -65,6 +72,7 @@ Closes when:
 - [ ] Reference sensibility is aligned — client has seen and confirmed
 - [ ] Non-negotiables in WORKSPACE.md confirmed against this project
 - [ ] Risks are logged with mitigations
+- [ ] Gate 1 pass ran: from the project repo root, `../studio-memory/scripts/gate1-pass-check stages/01-brief --live` printed `RESULT: PASS`, or `decisions/decisions.md` carries `gate1-pass: not applicable, <reason>` (ADR-197, #402)
 
 ## Handoff
 
