@@ -128,6 +128,7 @@ Parseable index: `workspace.manifest.yaml`.
 - `stages/<n>/CONTEXT.md` — stage or sprint contract (Inputs table, audit checklist).
 - `stages/<n>/output/` — shipped artifacts for that stage.
 - `decisions/decisions.md` — decision log (append-only).
+- `REVIEW.md`: rules `/code-review` applies, read from origin's default branch only. Never edit it in the pull request it judges.
 
 ## 8. WHAT NOT TO DO IN THIS WORKSPACE
 
