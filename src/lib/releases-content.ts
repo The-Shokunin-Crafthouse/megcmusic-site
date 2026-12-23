@@ -20,7 +20,7 @@
  */
 
 import data from "@/generated/releases.json";
-import { RELEASE_ROUTES, type ReleaseRoute } from "@/config/releases";
+import { PINNED_COVERS, RELEASE_ROUTES, type ReleaseRoute } from "@/config/releases";
 import { WP_ORIGIN } from "@/lib/wp-origin";
 import { paragraphsFromHtml } from "@/lib/wp-content";
 import { parseReviews, type Review } from "@/lib/release-reviews";
@@ -31,8 +31,8 @@ interface Release {
   year: string;
   type: "SINGLE" | "EP" | "LP";
   title: string;
-  /** Always null: covers resolve in the browser from the release page's
-   *  featured image, then the shop product image. */
+  /** Pinned repo cover, else null: covers then resolve in the browser from the
+   *  release page's featured image, then the shop product image. */
   art: string | null;
   pageSlug?: string;
   productSlug?: string;
@@ -195,7 +195,7 @@ export const RELEASES: Release[] = newestFirst(
     year: row.year,
     type: kindOf(row),
     title: row.title,
-    art: null,
+    art: PINNED_COVERS[row.pageSlug ?? ""] ?? null,
     pageSlug: row.pageSlug ?? undefined,
     productSlug: row.productSlug ?? undefined,
     detailSlug: routeFor(row)?.slug,

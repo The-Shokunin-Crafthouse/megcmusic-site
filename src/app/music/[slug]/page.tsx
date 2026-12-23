@@ -5,6 +5,7 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { SectionLabel } from "@/components/SectionLabel/SectionLabel";
 import { HeroCover } from "./HeroCover";
+import { PINNED_COVERS } from "@/config/releases";
 import { getPage } from "@/lib/api/wordpress";
 import {
   parseReleaseContent,
@@ -138,6 +139,7 @@ export default async function ReleasePage({
               <div className={styles.coverWrap}>
                 <HeroCover
                   title={release.title}
+                  art={PINNED_COVERS[release.wpSlug] ?? null}
                   productSlug={release.productSlug}
                   pageSlug={release.wpSlug}
                 />

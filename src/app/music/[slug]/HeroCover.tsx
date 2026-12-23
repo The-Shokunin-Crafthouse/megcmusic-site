@@ -10,14 +10,16 @@ import styles from "./release.module.css";
  */
 export function HeroCover({
   title,
+  art,
   pageSlug,
   productSlug,
 }: {
   title: string;
+  art: string | null;
   pageSlug?: string;
   productSlug?: string;
 }) {
-  const url = useReleaseCover(null, pageSlug, productSlug);
+  const url = useReleaseCover(art, pageSlug, productSlug);
 
   if (url) {
     return (
