@@ -1,0 +1,306 @@
+/* AwardCallout: the Josie win, hung in the open top corner of the home photo.
+   Sizes set on .callout and .blur are composition, not reusable tokens. */
+
+.callout,
+.blur {
+  --column: 176px;
+  --edge: var(--mc-space-3);
+  --top: 64px; /* clears the Menu button */
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.callout {
+  z-index: var(--mc-z-content);
+}
+
+/* One step under the show list: it blurs the photo, never the show buttons. */
+.blur {
+  --diameter: 300px;
+  --centre-y: 166px;
+  z-index: calc(var(--mc-z-content) - 1);
+}
+
+.blur::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--centre-y) - var(--diameter) / 2);
+  right: calc(var(--edge) + var(--column) / 2 - var(--diameter) / 2);
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  /* Below 0.3 the links fail AA over the hat on phones. */
+  background: rgb(var(--mc-bg-rgb) / 0.32);
+  -webkit-backdrop-filter: blur(var(--mc-menu-overlay-blur));
+  backdrop-filter: blur(var(--mc-menu-overlay-blur));
+  -webkit-mask: radial-gradient(closest-side, black 58%, transparent);
+  mask: radial-gradient(closest-side, black 58%, transparent);
+}
+
+.inner {
+  position: absolute;
+  top: var(--top);
+  right: var(--edge);
+  width: var(--column);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--mc-text-primary);
+  text-align: center;
+}
+
+.logo {
+  width: 128px;
+  height: auto;
+}
+
+.lockup {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.title {
+  font-family: var(--mc-font-display);
+  font-weight: 700;
+  font-size: var(--mc-text-prose);
+  line-height: 1.2;
+}
+
+.album {
+  font-family: var(--mc-font-video);
+  font-style: italic;
+  font-size: var(--mc-text-base);
+  line-height: 1.2;
+}
+
+.category {
+  font-family: var(--mc-font-ui);
+  font-size: var(--mc-text-2xs);
+  line-height: 1.4;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: var(--mc-space-3);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mc-touch-target);
+  min-height: var(--mc-touch-target);
+  border-radius: var(--mc-radius-pill);
+  color: var(--mc-text-primary);
+  font-family: var(--mc-font-ui);
+  font-weight: 600;
+  font-size: var(--mc-text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  pointer-events: auto;
+  transition: color var(--mc-motion-hover) var(--mc-ease-out-strong);
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: calc(var(--mc-space-2) * -1);
+  display: grid;
+  place-items: center;
+  width: var(--mc-touch-target);
+  height: var(--mc-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--mc-text-primary);
+  font-size: var(--mc-text-prose);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--mc-motion-hover) var(--mc-ease-out-strong),
+    transform var(--mc-motion-hover) var(--mc-ease-out-strong);
+}
+
+@media (hover: hover) {
+  .link:hover,
+  .close:hover {
+    color: var(--mc-nav-underline);
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .close:hover {
+    transform: scale(1.12);
+  }
+}
+
+.link:active,
+.close:active {
+  color: var(--mc-nav-underline);
+}
+
+.close:active {
+  transform: scale(0.94);
+}
+
+/* Cream: the shared focus ring is plum and would vanish on this ground. */
+.link:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--mc-text-primary);
+  outline-offset: -2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 768px) {
+  .callout,
+  .blur {
+    --column: 256px;
+    --edge: var(--mc-space-5);
+    --top: 104px; /* clears the nav pill */
+  }
+  .blur {
+    --diameter: 436px;
+    --centre-y: 248px;
+  }
+  .logo {
+    width: 216px;
+  }
+  .lockup {
+    margin-top: var(--mc-space-2);
+  }
+  .title {
+    font-size: var(--mc-text-lg);
+  }
+  .album {
+    font-size: var(--mc-text-md);
+  }
+  .category {
+    font-size: var(--mc-text-sm);
+  }
+  .close {
+    font-size: var(--mc-text-md);
+  }
+}
+
+/* The show buttons rise with the fold, so short windows get a smaller lockup.
+   At 1280 and up the callout sits beside the list and needs no change. */
+@media (min-width: 768px) and (max-width: 1279px) and (max-height: 739px) {
+  .callout,
+  .blur {
+    --column: 176px;
+    --top: 88px;
+  }
+  .blur {
+    --diameter: 284px;
+    --centre-y: 188px;
+  }
+  .logo {
+    width: 128px;
+  }
+  .lockup {
+    margin-top: 0;
+  }
+  .title {
+    font-size: var(--mc-text-prose);
+  }
+  .album {
+    font-size: var(--mc-text-base);
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .callout,
+  .blur {
+    --top: 60px;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 663px) {
+  .logo {
+    width: 88px;
+  }
+}
+
+/* No open corner left above the show buttons. */
+@media (max-width: 1279px) and (max-height: 632px), (max-height: 439px) {
+  .callout,
+  .blur {
+    display: none;
+  }
+}
+
+/* Entrance: held until the hero arrives (HomeScene sets body[data-home]), then
+   it settles in after the logo and nav. The parts fade, not the wrapper: a
+   faded wrapper switches the backdrop blur off until it lands. */
+.inner > *,
+.blur::before {
+  opacity: 0;
+}
+
+:global(body[data-home="entered"]) .inner > *,
+:global(body[data-home="entered"]) .blur::before {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .inner > *,
+  .blur::before {
+    opacity: 1;
+  }
+  .close {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(body[data-home="entered"]) .inner {
+    animation: hang var(--mc-entrance-duration) var(--mc-ease-out-strong)
+      calc(3 * var(--mc-entrance-stagger)) backwards;
+  }
+  :global(body[data-home="entered"]) .inner > *,
+  :global(body[data-home="entered"]) .blur::before {
+    animation: fade var(--mc-entrance-duration) var(--mc-ease-out-strong)
+      calc(3 * var(--mc-entrance-stagger)) backwards;
+  }
+}
+
+@keyframes hang {
+  from {
+    transform: translateY(calc(var(--mc-entrance-offset) * -1));
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .close {
+    transition: none;
+  }
+  .close:hover,
+  .close:active {
+    transform: none;
+  }
+}
