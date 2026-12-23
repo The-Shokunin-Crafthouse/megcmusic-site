@@ -139,7 +139,7 @@ export default async function ReleasePage({
               <div className={styles.coverWrap}>
                 <HeroCover
                   title={release.title}
-                  art={PINNED_COVERS[release.wpSlug] ?? null}
+                  art={PINNED_COVERS[release.productSlug ?? ""] ?? null}
                   productSlug={release.productSlug}
                   pageSlug={release.wpSlug}
                 />
