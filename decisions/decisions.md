@@ -2458,3 +2458,13 @@ The FYC nav entry was removed in #178, so the nav has eight items, not nine. The
 **Consequences.** Easier: the first product image is in the HTML, product pages carry their own title and description, and the empty-over-good regeneration cannot happen. Harder: a product Meg adds appears on the next deploy (up to a day), not on a 24 h ISR tick; an unknown slug rendered at request time falls to the browser fallback and is cached that way until the next deploy. Supersedes the "products ISR 24h" line in the project brief.
 
 **Amendment, 2026-11-18 (same PR).** Building the products into the HTML took mobile `/shop` LCP from 13.3 s to 11.7 s on a local production build; the rest was image weight. Photon serves a PNG source at full weight unless `quality` is set: the grid pulled ~3.6 MB of PNG tiles at `w=1200` (one tile 1.46 MB; 84 KB with `quality=82`). Three changes, no visual change: `photonWidth` sets `quality=82` (same value as `media-photos.ts`); tiles use `w` descriptors (400/600/800/1200) with `sizes` matching the 2/3/4-column grid instead of a 1x/2x pair that fetched 1200 px on every phone; the first two tiles load eagerly at `fetchpriority=high`. Local production build, same throttle profile, three-run median: mobile 1684 ms, desktop 224 ms. The live number is re-measured after deploy and recorded in `output/phase-2-vitals.md`; this local figure is a proxy until then.
+
+---
+
+## 2026-12-23 — The home hero carries the Josie Album of the Year win in its open top corner
+
+**Context.** *Shadows of a Ghost Town* won Album of the Year (Folk/Americana) at the 2026 Josie Music Awards. Levi asked for a callout and chose it from three rounds of prototypes: hung in the top corner of the hero photo, the real Josie logo, "Album of the Year" in Lora bold, the album name in Newsreader italic, a blurred plum circle behind, a close button, and links to the album and to the Josie Awards.
+
+**Decision.** `AwardCallout` renders beside `HomeScene`. Its words live in `src/config/award.ts`. Closing it saves one `localStorage` key named for this award, so it stays closed on that device and a later award shows again. **Listen** goes to `/music/shadows-of-a-ghost-town` when the build finds that page published, and to the album on Spotify when it does not; the page returned 404 on this date. The circle is 32% plum: the lightest value that keeps every line at AA over the hat on phones is about 30%. The callout is hidden on windows too short to hold it above the show buttons.
+
+**Consequences.** Easier: publishing the album page moves Listen back to the site on the next build, with no code change. Harder: the callout is not editable from WordPress. Changing or removing it is a code change to `src/config/award.ts` or `src/app/page.tsx`.
