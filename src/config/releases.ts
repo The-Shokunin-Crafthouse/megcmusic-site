@@ -28,11 +28,12 @@ export const RELEASE_ROUTES: ReleaseRoute[] = [
 ];
 
 /**
- * Covers pinned in the repo, keyed by WP page slug. Only for a release whose
+ * Covers pinned in the repo, keyed by shop product slug (the release page can
+ * be unpublished, which leaves the row with no page slug). Only for a release whose
  * cover WordPress will not serve to visitors: the Ghost Town product image is
  * attached to private content, so its media read returns 401. A pinned cover
  * wins over the dashboard image; delete the row once WP serves it publicly.
  */
 export const PINNED_COVERS: Record<string, string> = {
-  "shadows-of-a-ghost-town": "/images/releases/shadows-of-a-ghost-town.webp",
+  "shadows-of-a-ghost-town-cd": "/images/releases/shadows-of-a-ghost-town.webp",
 };

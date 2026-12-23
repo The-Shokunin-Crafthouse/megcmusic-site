@@ -195,7 +195,7 @@ export const RELEASES: Release[] = newestFirst(
     year: row.year,
     type: kindOf(row),
     title: row.title,
-    art: PINNED_COVERS[row.pageSlug ?? ""] ?? null,
+    art: PINNED_COVERS[row.productSlug ?? ""] ?? null,
     pageSlug: row.pageSlug ?? undefined,
     productSlug: row.productSlug ?? undefined,
     detailSlug: routeFor(row)?.slug,
