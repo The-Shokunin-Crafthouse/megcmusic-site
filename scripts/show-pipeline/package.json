@@ -4,8 +4,8 @@
   "type": "module",
   "description": "Email → WordPress → Bandsintown show pipeline. Ops tooling — isolated from the site's dependency tree; Vercel never installs this.",
   "dependencies": {
-    "imapflow": "1.0.171",
-    "mailparser": "3.7.2",
+    "imapflow": "1.7.8",
+    "mailparser": "3.9.20",
     "nodemailer": "6.9.16"
   }
 }
