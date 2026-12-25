@@ -8,19 +8,22 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 180,
   async redirects() {
     return [
-      // /fyc has no page of its own. The Shadows campaign page is a draft in
-      // WordPress (decisions.md 2026-11-05), so both old links land on /music.
-      // These stay temporary: when a campaign returns, retarget them and add
-      // the FYC nav entry back.
+      // The Shadows of a Ghost Town campaign is over (decisions.md 2026-12-25).
+      // Its old links land on the album page; /fyc has no page of its own.
       {
         source: "/fyc",
         destination: "/music",
         permanent: false,
       },
+      {
+        source: "/fyc/shadows-of-a-ghost-town",
+        destination: "/music/shadows-of-a-ghost-town",
+        permanent: false,
+      },
       // The campaign's old WordPress path, shared before the cutover.
       {
         source: "/shadows-of-a-ghost-town",
-        destination: "/music",
+        destination: "/music/shadows-of-a-ghost-town",
         permanent: false,
       },
     ];

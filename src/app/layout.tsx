@@ -22,8 +22,7 @@ function resolveSiteUrl(): URL {
 
 // Site-wide favicon set + default social preview image (2026-09-17), built
 // from public/images/favicon/m-logo.svg. Any route that needs its own OG
-// image (e.g. src/app/fyc/shadows-of-a-ghost-town/page.tsx) sets its own
-// `openGraph` and takes precedence over this default — Next.js metadata
+// image sets its own `openGraph` and takes precedence over this default — Next.js metadata
 // does not deep-merge `openGraph`/`images` across a layout/page pair.
 const OG_IMAGE = {
   url: "/images/OG/og-image.png",
