@@ -402,22 +402,31 @@
   }
 }
 
-/* Show filters scroll horizontally on mobile instead of wrapping to a second
-   line — the scrollbar is suppressed cross-browser (the row itself is the
-   affordance; a visible track reads as a broken desktop control here). */
+/* Mobile: every filter (tabs, Add To Calendar, search) sits on one row that
+   slides sideways, never a second line. The whole row is the scroller, so it
+   bleeds through the section gutter to the screen edges and a cut-off pill
+   shows there is more. No scrollbar. The block padding (cancelled by the
+   margin) keeps focus rings from being clipped. */
 @media (max-width: 767.98px) {
-  .tabRow .tabs {
+  .tabRow {
     flex-wrap: nowrap;
-    min-width: 0;
+    margin: calc(-1 * var(--mc-space-2)) calc(-1 * var(--mc-space-4))
+      calc(var(--mc-space-4) - var(--mc-space-2));
+    padding: var(--mc-space-2) var(--mc-space-4);
+    scroll-padding-inline: var(--mc-space-4);
     overflow-x: auto;
     overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
-  .tabRow .tabs::-webkit-scrollbar {
+  .tabRow::-webkit-scrollbar {
     display: none;
+  }
+
+  .tabRow .tabs {
+    flex: 1 0 auto;
+    flex-wrap: nowrap;
   }
 }
 
