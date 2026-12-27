@@ -69,7 +69,6 @@ const HERO_PAGES = {
   shop: 1847,
   music: 5562,
   poetry: { slug: "site-poetry" },
-  "fyc-shadows-of-a-ghost-town": 4350,
   "fyc-kindred-spirits": 4566,
   "release-shadows-of-a-ghost-town": 4350,
   "release-kindred-spirits": 4378,

@@ -54,7 +54,7 @@ const OUT_DIR = path.join(process.cwd(), "public", "images", "fyc");
 
 /** Campaign WP pages carrying the FYC field group — mirrors FYC_PAGE_IDS in
  *  src/lib/fyc-content.ts. */
-const FYC_PAGE_IDS = [4350, 4566];
+const FYC_PAGE_IDS = [4566];
 
 const MIN_BYTES = 10_000;
 

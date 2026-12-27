@@ -16,7 +16,7 @@ import { chromium } from "playwright";
 
 const BEFORE = "http://127.0.0.1:3101";
 const AFTER = "http://127.0.0.1:3102";
-const ROUTES = ["/", "/music", "/epk", "/media", "/poetry", "/fyc/shadows-of-a-ghost-town"];
+const ROUTES = ["/", "/music", "/epk", "/media", "/poetry"];
 
 const TEXT = () => document.body.innerText.replace(/\s+/g, " ").trim();
 

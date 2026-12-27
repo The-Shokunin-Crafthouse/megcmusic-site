@@ -30,7 +30,6 @@ const ROUTES = (process.env.ROUTES || [
   "/epk",
   "/media",
   "/poetry",
-  "/fyc/shadows-of-a-ghost-town",
   "/fyc/kindred-spirits",
   "/booking",
   "/shows",

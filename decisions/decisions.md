@@ -2468,3 +2468,16 @@ The FYC nav entry was removed in #178, so the nav has eight items, not nine. The
 **Decision.** `AwardCallout` renders beside `HomeScene`. Its words live in `src/config/award.ts`. Closing it saves one `localStorage` key named for this award, so it stays closed on that device and a later award shows again. **Listen** goes to `/music/shadows-of-a-ghost-town` when the build finds that page published, and to the album on Spotify when it does not; the page returned 404 on this date. The circle is 32% plum: the lightest value that keeps every line at AA over the hat on phones is about 30%. The callout is hidden on windows too short to hold it above the show buttons.
 
 **Consequences.** Easier: publishing the album page moves Listen back to the site on the next build, with no code change. Harder: the callout is not editable from WordPress. Changing or removing it is a code change to `src/config/award.ts` or `src/app/page.tsx`.
+
+## 2026-12-25 — The Shadows album page returns; its FYC campaign is retired
+
+**Decided by:** Levi, in chat, 2026-12-25: the album detail pages must be live again, and "dont bring back the fyc, that is over."
+
+**Context.** WP page 4350 fed both the album page and the FYC campaign, so its draft status (2026-11-05) took both down, and publishing it would have returned both.
+
+**Decision.** Supersedes the "Reversal" note of the 2026-11-05 draft-page entry.
+1. `/fyc/shadows-of-a-ghost-town` is deleted from the code: its route, its page id and its asset and hero fetches. Publishing page 4350 now restores only `/music/shadows-of-a-ghost-town` and its reviews page.
+2. `/fyc/shadows-of-a-ghost-town` and `/shadows-of-a-ghost-town` redirect to the album page. `/fyc` still redirects to `/music`. The nav has no FYC entry.
+3. Page 4350 is published only after this change is deployed.
+
+**Still open.** The WordPress plugin's View link for page 4350 points at the old campaign address and reaches the album through the redirect. The campaign fields still show in that page's editor. Both change with the next plugin release. `/fyc/kindred-spirits` stays as an unlinked, noindex archive.
